@@ -476,6 +476,18 @@
 
   const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
+  // 56 ตัวเลขบิลแตกใหญ่คละกันตั้งแต่ 5,000 ถึง 200,000
+  const BIG_WIN_AMOUNTS = [
+    5000, 6250, 7400, 8880, 9600, 10500, 12300, 14800, 16900, 18500,
+    21400, 24750, 27900, 31200, 34600, 38900, 42350, 46800, 51200, 55750,
+    59400, 63800, 67500, 71900, 75600, 79400, 83250, 87600, 91300, 95800,
+    99500, 104200, 108900, 113400, 117800, 122600, 127350, 131900, 136400, 141200,
+    145800, 150500, 154900, 159300, 163750, 168200, 172600, 176900, 181400, 185750,
+    189600, 192400, 195100, 197300, 198850, 200000
+  ];
+
+  const pickBigWinAmount = () => BIG_WIN_AMOUNTS[randInt(0, BIG_WIN_AMOUNTS.length - 1)];
+
   const gamePool = [
     { provider: "PG SLOT", name: "Mahjong Ways 2", tag: "คอมโบแตกหนัก" },
     { provider: "PG SLOT", name: "Treasure of Aztec", tag: "ตัวคูณไหลรัว" },
@@ -498,12 +510,12 @@
   ];
 
   const initialTx = [
-    { type: "in", label: "ฝาก", phone: "062-XXX-1167", bank: "KTB", amount: 14500, time: "16:55:30" },
-    { type: "out", label: "ถอน", phone: "062-XXX-1167", bank: "TTB", amount: 300, time: "16:55:28" },
-    { type: "in", label: "ฝาก", phone: "089-XXX-3101", bank: "TTB", amount: 14500, time: "16:55:25" },
-    { type: "out", label: "ถอน", phone: "064-XXX-8444", bank: "KBANK", amount: 3850, time: "16:55:23" },
-    { type: "out", label: "ถอน", phone: "064-XXX-8444", bank: "TTB", amount: 100, time: "16:55:21" },
-    { type: "out", label: "ถอน", phone: "092-XXX-6663", bank: "TTB", amount: 300, time: "16:55:18" }
+    { type: "out", label: "ถอน", phone: "089-XXX-3101", bank: "TTB", amount: 1400, time: "17:59:04" },
+    { type: "in", label: "ฝาก", phone: "064-XXX-8444", bank: "KTB", amount: 1400, time: "17:59:01" },
+    { type: "out", label: "ถอน", phone: "065-XXX-1312", bank: "TTB", amount: 2500, time: "17:58:59" },
+    { type: "out", label: "ถอน", phone: "094-XXX-1011", bank: "KBANK", amount: 3850, time: "17:58:56" },
+    { type: "out", label: "ถอน", phone: "064-XXX-8444", bank: "TTB", amount: 100, time: "17:58:54" },
+    { type: "in", label: "ฝาก", phone: "062-XXX-1167", bank: "KTB", amount: 1400, time: "17:58:52" }
   ];
 
   const placeRoot = (root) => {
@@ -624,9 +636,12 @@
       placeRoot(root);
     }
 
-    let jackpot = 4148887.79;
-    let txCount = 1906;
-    let onlineCount = 1645;
+    let jackpot = 4101127.04;
+    let txCount = 2974;
+    let onlineCount = randInt(1800, 6200);
+    let targetOnline = randInt(1800, 10000);
+    let onlineTicks = 0;
+
     let meterPct = randInt(42, 78);
     let targetMeterPct = randInt(30, 98);
     let paceMode = "FAST";
@@ -635,13 +650,13 @@
     let maxRunTicks = randInt(45, 210);
     let txList = [...initialTx];
     let winners = [
-      { phone: "064-XXX-8444", game: "JILI Roma X", amount: 88800 },
-      { phone: "064-XXX-8444", game: "JILI Golden Empire", amount: 48500 }
+      { phone: "064-XXX-8444", game: "PRAGMATIC Gates of Olympus", amount: pickBigWinAmount() },
+      { phone: "093-XXX-7779", game: "PG SLOT Treasure of Aztec", amount: pickBigWinAmount() }
     ];
     let bigWins = [
-      { phone: "092-XXX-6663", game: "PG Mahjong Ways 2", amount: 164200 },
-      { phone: "089-XXX-3101", game: "PP Gates of Olympus", amount: 97500 },
-      { phone: "065-XXX-1312", game: "JILI Super Ace", amount: 215000 }
+      { phone: "064-XXX-8444", game: "PRAGMATIC Gates of Olympus", amount: pickBigWinAmount() },
+      { phone: "093-XXX-7779", game: "PG SLOT Treasure of Aztec", amount: pickBigWinAmount() },
+      { phone: "065-XXX-1312", game: "HACKSAW Wanted Dead", amount: pickBigWinAmount() }
     ];
 
     let featuredGames = pickFeaturedGames();
@@ -697,9 +712,9 @@
               </div>
               <div class="gz-box gz-win-box">
                 <div class="gz-stage">
-                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m1">x88</div><div class="gz-reel-lbl">โบนัสคูณ</div></div>
-                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m2">x88</div><div class="gz-reel-lbl">ซุปเปอร์คอมโบ</div></div>
-                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m3">x500</div><div class="gz-reel-lbl">เรทแตก</div></div>
+                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m1">x25</div><div class="gz-reel-lbl">โบนัสคูณ</div></div>
+                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m2">x25</div><div class="gz-reel-lbl">ซุปเปอร์คอมโบ</div></div>
+                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m3">MAX</div><div class="gz-reel-lbl">เรทแตก</div></div>
                 </div>
                 <div class="gz-winners" id="gz-winners" style="margin-top:12px;"></div>
               </div>
@@ -851,7 +866,7 @@
       phase = "BURST";
       const winPhone = phones[Math.floor(Math.random() * phones.length)];
       const picked = featuredGames[Math.floor(Math.random() * featuredGames.length)] || gamePool[0];
-      const winAmount = [48500, 88800, 128888, 256000][Math.floor(Math.random() * 4)];
+      const winAmount = pickBigWinAmount();
 
       winners = [{ phone: winPhone, game: `${picked.provider} ${picked.name}`, amount: winAmount }, ...winners.slice(0, 2)];
       bigWins = [{ phone: winPhone, game: `${picked.provider} ${picked.name}`, amount: winAmount }, ...bigWins.slice(0, 2)];
@@ -926,6 +941,7 @@
       if (fillEl) fillEl.style.width = `${meterPct}%`;
     }, 80);
 
+    // ตัวคูณ + ผู้เล่นออนไลน์ (1,800 - 10,000 เพิ่ม-ลดทีละนิดแบบแรนดอม) + ยอดรายการ
     setInterval(() => {
       const mults = ["x25", "x50", "x88", "x100", "x250", "MEGA"];
       const m1 = document.getElementById("gz-m1");
@@ -935,13 +951,36 @@
       if (m2) m2.textContent = mults[Math.floor(Math.random() * mults.length)];
       if (m3) m3.textContent = Math.random() > 0.35 ? "MAX" : "x500";
 
-      onlineCount = Math.max(1200, onlineCount + (Math.floor(Math.random() * 21) - 9));
-      txCount += Math.floor(Math.random() * 3) + 1;
+      onlineTicks += 1;
+      if (onlineTicks % randInt(6, 14) === 0 || Math.abs(onlineCount - targetOnline) <= 80) {
+        targetOnline = randInt(1800, 10000);
+      }
+
+      const diff = targetOnline - onlineCount;
+      const baseStep = Math.sign(diff) * Math.min(Math.abs(diff), randInt(8, 48));
+      const wiggle = randInt(-18, 18);
+      onlineCount = Math.min(10000, Math.max(1800, onlineCount + baseStep + wiggle));
+
+      if (Math.random() < 0.65) txCount += randInt(1, 3);
+
       const onlineEl = document.getElementById("gz-online");
       const txCountEl = document.getElementById("gz-tx-count");
       if (onlineEl) onlineEl.textContent = `${onlineCount.toLocaleString("en-US")} คน`;
       if (txCountEl) txCountEl.textContent = `${txCount.toLocaleString("en-US")} รายการ`;
-    }, 1200);
+    }, 1500);
+
+    // แทรกบิลแตกใหญ่ใหม่คละยอดเป็นระยะ
+    setInterval(() => {
+      if (Math.random() < 0.55) {
+        const winPhone = phones[Math.floor(Math.random() * phones.length)];
+        const picked = featuredGames[Math.floor(Math.random() * featuredGames.length)] || gamePool[0];
+        bigWins = [
+          { phone: winPhone, game: `${picked.provider} ${picked.name}`, amount: pickBigWinAmount() },
+          ...bigWins.slice(0, 2)
+        ];
+        updateBigWinsDom();
+      }
+    }, 5500);
 
     setInterval(() => {
       const isDeposit = Math.random() > 0.45;

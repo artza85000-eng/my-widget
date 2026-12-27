@@ -692,12 +692,12 @@
                   </div>
                   <div class="gz-controls">
                     <div class="gz-live"><span class="gz-dot"></span>LIVE</div>
-                    <button type="button" class="gz-test-btn" id="gz-test-burst">TEST แตก</button>
+                    <button type="button" class="gz-test-btn" id="gz-test-burst">Secret Bonus</button>
                   </div>
                 </div>
                 <div class="gz-jp-row">
                   <span class="gz-jp-label">แจ็คพอตสะสมทุกค่าย</span>
-                  <span class="gz-state-pill" id="gz-state">กำลังวิ่งลุ้น</span>
+                  <span class="gz-state-pill" id="gz-state">โบนัสแตก RealTime</span>
                 </div>
                 <div class="gz-jp-value" id="gz-jp">${formatMoney(jackpot)}</div>
                 <div class="gz-meter-wrap">
@@ -915,7 +915,7 @@
         }
         jackpot += paceMode === "FAST" ? (9 + Math.random() * 34) : (2.2 + Math.random() * 11);
         if (stateEl) {
-          stateEl.textContent = paceMode === "FAST" ? "⚡ เร่งสปีดลุ้นแตก" : "กำลังวิ่งลุ้น";
+          stateEl.textContent = paceMode === "FAST" ? "⚡ เร่งสปีดลุ้นแตก" : "โบนัสแตก RealTime";
           stateEl.classList.remove("hold");
         }
         const chanceToHold = meterPct >= 92 ? 0.09 : meterPct >= 80 ? 0.025 : 0.004;

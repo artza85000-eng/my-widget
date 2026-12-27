@@ -84,7 +84,12 @@
         text-shadow: 0 0 14px rgba(232, 121, 249, 0.9);
       }
       .gz-inner { position: relative; z-index: 2; }
-      .gz-grid { display: grid; grid-template-columns: 1.12fr 1.28fr; gap: 16px; }
+      .gz-grid {
+        display: grid;
+        grid-template-columns: 1.12fr 1.28fr;
+        gap: 16px;
+        align-items: stretch;
+      }
       @media (max-width: 820px) { .gz-grid { grid-template-columns: 1fr; } }
       .gz-box {
         background: rgba(14, 5, 29, 0.82);
@@ -93,7 +98,9 @@
         padding: 18px;
         backdrop-filter: blur(6px);
       }
-      .gz-hero-col { display: flex; flex-direction: column; gap: 14px; }
+      .gz-hero-col, .gz-side-col { display: flex; flex-direction: column; gap: 14px; }
+      .gz-win-box { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+      .gz-bigwin-box { flex: 1; display: flex; flex-direction: column; justify-content: center; }
       .gz-top {
         display: flex;
         justify-content: space-between;
@@ -284,15 +291,43 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 8px 12px;
+        padding: 9px 12px;
         border-radius: 10px;
         background: rgba(250, 204, 21, 0.1);
         border: 1px solid rgba(250, 204, 21, 0.32);
         font-size: 12px;
         animation: gzSlideIn 0.35s ease;
       }
-      .gz-winner-amt { color: var(--gold-bright); font-weight: 900; }
-      .gz-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+      .gz-winner-amt { color: var(--gold-bright); font-weight: 900; font-variant-numeric: tabular-nums; }
+      .gz-bigwin-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--gold-bright);
+        margin-bottom: 10px;
+      }
+      .gz-bigwin-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      @media (max-width: 600px) { .gz-bigwin-grid { grid-template-columns: 1fr; } }
+      .gz-bigwin-card {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: linear-gradient(145deg, rgba(126, 34, 206, 0.32), rgba(20, 8, 38, 0.94));
+        border: 1px solid rgba(250, 204, 21, 0.34);
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        animation: gzSlideIn 0.35s ease;
+      }
+      .gz-bigwin-user { font-size: 12px; font-weight: 800; color: #ffffff; }
+      .gz-bigwin-game { font-size: 11px; color: var(--text-muted); }
+      .gz-bigwin-amt { font-size: 14px; font-weight: 950; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+      .gz-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       .gz-stat-num {
         font-size: 20px;
         font-weight: 800;
@@ -463,12 +498,12 @@
   ];
 
   const initialTx = [
-    { type: "in", label: "ฝาก", phone: "094-XXX-1011", bank: "KBANK", amount: 300, time: "16:51:44" },
-    { type: "in", label: "ฝาก", phone: "093-XXX-7779", bank: "KBANK", amount: 2500, time: "16:51:42" },
-    { type: "out", label: "ถอน", phone: "094-XXX-1287", bank: "KBANK", amount: 1000, time: "16:51:40" },
-    { type: "out", label: "ถอน", phone: "094-XXX-1011", bank: "KTB", amount: 14500, time: "16:51:37" },
-    { type: "in", label: "ฝาก", phone: "092-XXX-6663", bank: "KTB", amount: 2500, time: "16:51:35" },
-    { type: "out", label: "ถอน", phone: "092-XXX-6663", bank: "KBANK", amount: 1000, time: "16:51:32" }
+    { type: "in", label: "ฝาก", phone: "062-XXX-1167", bank: "KTB", amount: 14500, time: "16:55:30" },
+    { type: "out", label: "ถอน", phone: "062-XXX-1167", bank: "TTB", amount: 300, time: "16:55:28" },
+    { type: "in", label: "ฝาก", phone: "089-XXX-3101", bank: "TTB", amount: 14500, time: "16:55:25" },
+    { type: "out", label: "ถอน", phone: "064-XXX-8444", bank: "KBANK", amount: 3850, time: "16:55:23" },
+    { type: "out", label: "ถอน", phone: "064-XXX-8444", bank: "TTB", amount: 100, time: "16:55:21" },
+    { type: "out", label: "ถอน", phone: "092-XXX-6663", bank: "TTB", amount: 300, time: "16:55:18" }
   ];
 
   const placeRoot = (root) => {
@@ -589,9 +624,9 @@
       placeRoot(root);
     }
 
-    let jackpot = 4313516.07;
-    let txCount = 1858;
-    let onlineCount = 1596;
+    let jackpot = 4148887.79;
+    let txCount = 1906;
+    let onlineCount = 1645;
     let meterPct = randInt(42, 78);
     let targetMeterPct = randInt(30, 98);
     let paceMode = "FAST";
@@ -600,8 +635,13 @@
     let maxRunTicks = randInt(45, 210);
     let txList = [...initialTx];
     let winners = [
-      { phone: "062-XXX-1167", game: "FORTUNE TIGER", amount: 88800 },
-      { phone: "094-XXX-1011", game: "TREASURE AZTEC", amount: 128888 }
+      { phone: "064-XXX-8444", game: "JILI Roma X", amount: 88800 },
+      { phone: "064-XXX-8444", game: "JILI Golden Empire", amount: 48500 }
+    ];
+    let bigWins = [
+      { phone: "092-XXX-6663", game: "PG Mahjong Ways 2", amount: 164200 },
+      { phone: "089-XXX-3101", game: "PP Gates of Olympus", amount: 97500 },
+      { phone: "065-XXX-1312", game: "JILI Super Ace", amount: 215000 }
     ];
 
     let featuredGames = pickFeaturedGames();
@@ -655,16 +695,16 @@
                   </div>
                 </div>
               </div>
-              <div class="gz-box">
+              <div class="gz-box gz-win-box">
                 <div class="gz-stage">
-                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m1">x50</div><div class="gz-reel-lbl">โบนัสคูณ</div></div>
-                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m2">x100</div><div class="gz-reel-lbl">ซุปเปอร์คอมโบ</div></div>
-                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m3">MAX</div><div class="gz-reel-lbl">เรทแตก</div></div>
+                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m1">x88</div><div class="gz-reel-lbl">โบนัสคูณ</div></div>
+                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m2">x88</div><div class="gz-reel-lbl">ซุปเปอร์คอมโบ</div></div>
+                  <div class="gz-reel"><div class="gz-reel-mult" id="gz-m3">x500</div><div class="gz-reel-lbl">เรทแตก</div></div>
                 </div>
                 <div class="gz-winners" id="gz-winners" style="margin-top:12px;"></div>
               </div>
             </div>
-            <div>
+            <div class="gz-side-col">
               <div class="gz-stats">
                 <div class="gz-box">
                   <div class="gz-jp-label">รายการสำเร็จวันนี้</div>
@@ -682,12 +722,19 @@
                 </div>
                 <div class="gz-tx-list" id="gz-tx"></div>
               </div>
+              <div class="gz-box gz-bigwin-box">
+                <div class="gz-bigwin-title">
+                  <span>🏆 บิลแตกใหญ่ล่าสุด</span>
+                  <span style="font-size:11px;color:var(--text-muted)">อัปเดตสด</span>
+                </div>
+                <div class="gz-bigwin-grid" id="gz-bigwins"></div>
+              </div>
             </div>
           </div>
 
           <div class="gz-box gz-games-box">
             <div class="gz-games-head">
-              <div class="gz-games-title">🎮 ค่ายเกม & เกมแนะนำแตกบ่อย (สุ่มทุก 30 วิ – 5 นาที)</div>
+              <div class="gz-games-title">🎮 ค่ายเกม & เกมแนะนำแตกบ่อย</div>
               <div class="gz-games-meta">
                 <span id="gz-game-timer">รอบนี้ ${formatDuration(gameCycleSec)} • สลับใน ${formatDuration(gameRemainingSec)}</span>
                 <button type="button" class="gz-reroll-btn" id="gz-reroll-games">สุ่มใหม่</button>
@@ -706,6 +753,7 @@
       `;
       updateTxDom();
       updateWinnersDom();
+      updateBigWinsDom();
       updateGamesDom();
       updateFeedDom();
 
@@ -738,6 +786,20 @@
           <div class="gz-winner-item">
             <span>🏆 <strong>${w.phone}</strong> • ${w.game}</span>
             <span class="gz-winner-amt">+฿${w.amount.toLocaleString("en-US")}</span>
+          </div>`)
+        .join("");
+    };
+
+    const updateBigWinsDom = () => {
+      const el = root.querySelector("#gz-bigwins");
+      if (!el) return;
+      el.innerHTML = bigWins
+        .slice(0, 3)
+        .map((b) => `
+          <div class="gz-bigwin-card">
+            <div class="gz-bigwin-user">👑 ${b.phone}</div>
+            <div class="gz-bigwin-game">${b.game}</div>
+            <div class="gz-bigwin-amt">+฿${b.amount.toLocaleString("en-US")}</div>
           </div>`)
         .join("");
     };
@@ -792,6 +854,7 @@
       const winAmount = [48500, 88800, 128888, 256000][Math.floor(Math.random() * 4)];
 
       winners = [{ phone: winPhone, game: `${picked.provider} ${picked.name}`, amount: winAmount }, ...winners.slice(0, 2)];
+      bigWins = [{ phone: winPhone, game: `${picked.provider} ${picked.name}`, amount: winAmount }, ...bigWins.slice(0, 2)];
       jackpot = Math.max(4100000, jackpot - winAmount * 0.35);
       meterPct = randInt(18, 42);
 
@@ -806,6 +869,7 @@
 
       spawnBurstParticles(root.querySelector("#gz-canvas"), 95);
       updateWinnersDom();
+      updateBigWinsDom();
       updateFeedDom();
 
       setTimeout(() => {

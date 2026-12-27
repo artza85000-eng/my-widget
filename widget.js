@@ -7,32 +7,46 @@
     style.id = "gz-widget-styles";
     style.textContent = `
       #${MOUNT_ID} {
-        --bg-panel: #140a24;
-        --bg-card: #22113b;
-        --border: rgba(192, 132, 252, 0.28);
+        --bg-panel: #140826;
+        --bg-card: #241042;
+        --border: rgba(216, 180, 254, 0.34);
         --accent: #c084fc;
         --gold: #facc15;
         --text-main: #faf5ff;
-        --text-muted: #c4b5fd;
+        --text-muted: #d8b4fe;
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
         color: var(--text-main);
         max-width: 980px;
         margin: 16px auto;
         padding: 18px;
-        border-radius: 18px;
-        background: radial-gradient(circle at 18% 15%, #4c1d95 0%, var(--bg-panel) 68%);
+        border-radius: 20px;
+        background: radial-gradient(circle at 18% 15%, #581c87 0%, var(--bg-panel) 70%);
         border: 1px solid var(--border);
-        box-shadow: 0 20px 50px rgba(88, 28, 135, 0.5);
+        box-shadow: 0 20px 55px rgba(107, 33, 168, 0.55);
         position: relative;
+        overflow: hidden;
         z-index: 5;
       }
+      #${MOUNT_ID}::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: conic-gradient(from 0deg, transparent, rgba(250, 204, 21, 0.14), rgba(192, 132, 252, 0.22), transparent 65%);
+        animation: gzAuraSpin 9s linear infinite;
+        pointer-events: none;
+      }
+      @keyframes gzAuraSpin {
+        to { transform: rotate(360deg); }
+      }
+      .gz-inner { position: relative; z-index: 1; }
       .gz-grid { display: grid; grid-template-columns: 1.05fr 1.35fr; gap: 16px; }
       @media (max-width: 768px) { .gz-grid { grid-template-columns: 1fr; } }
       .gz-box {
-        background: rgba(16, 7, 30, 0.74);
+        background: rgba(16, 6, 32, 0.8);
         border: 1px solid var(--border);
-        border-radius: 14px;
+        border-radius: 15px;
         padding: 18px;
+        backdrop-filter: blur(6px);
       }
       .gz-top {
         display: flex;
@@ -44,54 +58,71 @@
       .gz-logo-wrap {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 11px;
+        padding: 6px 12px 6px 6px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(250, 204, 21, 0.12));
+        border: 1px solid rgba(250, 204, 21, 0.35);
       }
       .gz-logo-svg {
-        width: 34px;
-        height: 34px;
+        width: 38px;
+        height: 38px;
         flex-shrink: 0;
-        filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.35));
+        animation: gzCrownFloat 2.2s ease-in-out infinite;
+        filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.6));
       }
+      @keyframes gzCrownFloat {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-2.5px) scale(1.06); }
+      }
+      .gz-brand-wrap { position: relative; overflow: hidden; }
       .gz-brand {
-        font-weight: 900;
-        letter-spacing: 0.08em;
-        font-size: 18px;
-        background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 45%, #fde047 100%);
+        font-weight: 950;
+        letter-spacing: 0.09em;
+        font-size: 19px;
+        background: linear-gradient(90deg, #ffffff 0%, #f5d0fe 35%, #facc15 65%, #ffffff 100%);
+        background-size: 200% auto;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+        animation: gzShine 2.6s linear infinite;
+      }
+      @keyframes gzShine {
+        to { background-position: 200% center; }
       }
       .gz-live {
         display: inline-flex;
         align-items: center;
         gap: 6px;
         font-size: 12px;
-        font-weight: 700;
-        padding: 4px 11px;
+        font-weight: 800;
+        padding: 5px 12px;
         border-radius: 999px;
-        background: rgba(192, 132, 252, 0.16);
-        color: #f3e8ff;
-        border: 1px solid rgba(216, 180, 254, 0.45);
+        background: rgba(168, 85, 247, 0.24);
+        color: #fef08a;
+        border: 1px solid rgba(250, 204, 21, 0.45);
       }
       .gz-dot {
-        width: 7px;
-        height: 7px;
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
         background: #4ade80;
-        box-shadow: 0 0 8px #4ade80;
-        animation: gzPulse 1.2s infinite;
+        box-shadow: 0 0 10px #4ade80;
+        animation: gzPulse 0.8s infinite;
       }
       @keyframes gzPulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.45; transform: scale(0.8); }
+        0%, 100% { opacity: 1; transform: scale(1.15); }
+        50% { opacity: 0.35; transform: scale(0.75); }
       }
       .gz-jp-label { color: var(--text-muted); font-size: 13px; margin-bottom: 6px; }
       .gz-jp-value {
-        font-size: clamp(28px, 4vw, 42px);
+        font-size: clamp(28px, 4vw, 43px);
         font-weight: 900;
         font-variant-numeric: tabular-nums;
         color: #ffffff;
-        text-shadow: 0 0 22px rgba(192, 132, 252, 0.55);
+        text-shadow: 0 0 24px rgba(216, 180, 254, 0.75);
+        transition: transform 0.12s ease;
       }
+      .gz-jp-pulse { transform: scale(1.02); color: #fef08a; }
       .gz-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
       .gz-stat-num {
         font-size: 20px;
@@ -117,24 +148,28 @@
         padding: 9px 12px;
         border-radius: 10px;
         background: var(--bg-card);
-        border: 1px solid rgba(192, 132, 252, 0.16);
+        border: 1px solid rgba(216, 180, 254, 0.22);
         font-size: 13px;
         font-variant-numeric: tabular-nums;
-        animation: gzSlideIn 0.35s ease;
+        animation: gzSlideIn 0.32s ease;
+      }
+      .gz-tx-row:first-child {
+        border-color: rgba(250, 204, 21, 0.65);
+        box-shadow: 0 0 14px rgba(192, 132, 252, 0.28);
       }
       @keyframes gzSlideIn {
-        from { opacity: 0; transform: translateY(-6px); }
+        from { opacity: 0; transform: translateY(-8px); }
         to { opacity: 1; transform: translateY(0); }
       }
       .gz-badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-      .gz-in { background: rgba(168, 85, 247, 0.28); color: #f3e8ff; }
-      .gz-out { background: rgba(250, 204, 21, 0.2); color: #fef08a; }
+      .gz-in { background: rgba(168, 85, 247, 0.32); color: #f5d0fe; }
+      .gz-out { background: rgba(250, 204, 21, 0.24); color: #fef08a; }
       .gz-bank { color: var(--accent); font-size: 11px; margin-left: 6px; }
       .gz-feed {
         margin-top: 14px;
         padding: 10px 14px;
         border-radius: 12px;
-        background: rgba(16, 7, 30, 0.88);
+        background: rgba(16, 6, 32, 0.9);
         border: 1px solid var(--border);
         display: flex;
         gap: 12px;
@@ -146,9 +181,9 @@
       .gz-feed-tag { color: var(--gold); font-weight: 800; flex-shrink: 0; }
       .gz-feed-track {
         display: inline-block;
-        color: #f3e8ff;
+        color: #f5d0fe;
         padding-left: 100%;
-        animation: gzMarquee 22s linear infinite;
+        animation: gzMarquee 15s linear infinite;
       }
       @keyframes gzMarquee {
         0% { transform: translateX(0); }
@@ -163,14 +198,8 @@
 
   const banks = ["TTB", "SCB", "KBANK", "KTB"];
   const phones = [
-    "092-XXX-6663",
-    "094-XXX-1011",
-    "089-XXX-3101",
-    "094-XXX-1287",
-    "065-XXX-1312",
-    "093-XXX-7779",
-    "062-XXX-1167",
-    "064-XXX-8444"
+    "092-XXX-6663", "094-XXX-1011", "089-XXX-3101", "094-XXX-1287",
+    "065-XXX-1312", "093-XXX-7779", "062-XXX-1167", "064-XXX-8444"
   ];
 
   const initialTx = [
@@ -188,14 +217,11 @@
       const txt = (el.textContent || "").trim();
       return txt === "หยุด" || txt === "1/3" || txt.startsWith("1/");
     });
-
     const slider = document.querySelector(
       '[class*="swiper"], [class*="carousel"], [class*="slider"], [class*="banner"]'
     );
-
     const anchor = stopEl
-      ? stopEl.closest("section, .section, [class*='wrap'], [class*='container'], div")?.parentElement ||
-        stopEl.parentElement
+      ? stopEl.closest("section, .section, [class*='wrap'], [class*='container'], div")?.parentElement || stopEl.parentElement
       : slider
       ? slider.closest("section, .section, [class*='wrapper'], [class*='container']") || slider
       : null;
@@ -211,15 +237,17 @@
   const logoSvg = `
     <svg class="gz-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
-        <linearGradient id="gzGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#facc15"/>
-          <stop offset="50%" stop-color="#c084fc"/>
+        <linearGradient id="gzCrownGrad" x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="50%" stop-color="#e879f9"/>
           <stop offset="100%" stop-color="#7e22ce"/>
         </linearGradient>
       </defs>
-      <path d="M24 4L41 13V35L24 44L7 35V13L24 4Z" fill="#2e1065" stroke="url(#gzGrad)" stroke-width="2.5"/>
-      <path d="M14 28L17 17L24 23L31 17L34 28H14Z" fill="url(#gzGrad)"/>
-      <circle cx="24" cy="14" r="2.3" fill="#fef08a"/>
+      <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#3b0764" stroke="url(#gzCrownGrad)" stroke-width="2.6"/>
+      <path d="M13 30L16 17L24 24L32 17L35 30H13Z" fill="url(#gzCrownGrad)"/>
+      <circle cx="24" cy="13" r="3" fill="#fef08a"/>
+      <circle cx="14" cy="15" r="2" fill="#f5d0fe"/>
+      <circle cx="34" cy="15" r="2" fill="#f5d0fe"/>
     </svg>
   `;
 
@@ -240,41 +268,43 @@
     const render = () => {
       const nowTime = new Date().toTimeString().slice(0, 8);
       root.innerHTML = `
-        <div class="gz-grid">
-          <div class="gz-box">
-            <div class="gz-top">
-              <div class="gz-logo-wrap">
-                ${logoSvg}
-                <div class="gz-brand">GENZA888</div>
-              </div>
-              <div class="gz-live"><span class="gz-dot"></span>LIVE</div>
-            </div>
-            <div class="gz-jp-label">แจ็คพอตสะสมทุกค่าย</div>
-            <div class="gz-jp-value" id="gz-jp">${formatMoney(jackpot)}</div>
-          </div>
-          <div>
-            <div class="gz-stats">
-              <div class="gz-box">
-                <div class="gz-jp-label">รายการสำเร็จวันนี้</div>
-                <div class="gz-stat-num" id="gz-tx-count">${txCount.toLocaleString("en-US")} รายการ</div>
-              </div>
-              <div class="gz-box">
-                <div class="gz-jp-label">ผู้เล่นออนไลน์</div>
-                <div class="gz-stat-num" id="gz-online">${onlineCount.toLocaleString("en-US")} คน</div>
-              </div>
-            </div>
+        <div class="gz-inner">
+          <div class="gz-grid">
             <div class="gz-box">
-              <div class="gz-tx-head">
-                <span>ฝาก-ถอนล่าสุด</span>
-                <span id="gz-clock">${nowTime} น.</span>
+              <div class="gz-top">
+                <div class="gz-logo-wrap">
+                  ${logoSvg}
+                  <div class="gz-brand-wrap"><div class="gz-brand">GENZA888</div></div>
+                </div>
+                <div class="gz-live"><span class="gz-dot"></span>LIVE</div>
               </div>
-              <div class="gz-tx-list" id="gz-tx"></div>
+              <div class="gz-jp-label">แจ็คพอตสะสมทุกค่าย</div>
+              <div class="gz-jp-value" id="gz-jp">${formatMoney(jackpot)}</div>
+            </div>
+            <div>
+              <div class="gz-stats">
+                <div class="gz-box">
+                  <div class="gz-jp-label">รายการสำเร็จวันนี้</div>
+                  <div class="gz-stat-num" id="gz-tx-count">${txCount.toLocaleString("en-US")} รายการ</div>
+                </div>
+                <div class="gz-box">
+                  <div class="gz-jp-label">ผู้เล่นออนไลน์</div>
+                  <div class="gz-stat-num" id="gz-online">${onlineCount.toLocaleString("en-US")} คน</div>
+                </div>
+              </div>
+              <div class="gz-box">
+                <div class="gz-tx-head">
+                  <span>ฝาก-ถอนล่าสุด</span>
+                  <span id="gz-clock">${nowTime} น.</span>
+                </div>
+                <div class="gz-tx-list" id="gz-tx"></div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="gz-feed">
-          <span class="gz-feed-tag">⚡ LIVE FEED</span>
-          <div class="gz-feed-track" id="gz-feed-text"></div>
+          <div class="gz-feed">
+            <span class="gz-feed-tag">⚡ LIVE FEED</span>
+            <div class="gz-feed-track" id="gz-feed-text"></div>
+          </div>
         </div>
       `;
       updateTxDom();
@@ -285,15 +315,13 @@
       const txEl = root.querySelector("#gz-tx");
       if (!txEl) return;
       txEl.innerHTML = txList
-        .map(
-          (t) => `
+        .map((t) => `
           <div class="gz-tx-row">
             <span class="gz-badge ${t.type === "in" ? "gz-in" : "gz-out"}">${t.label}</span>
             <span>${t.phone}<span class="gz-bank">● ${t.bank}</span></span>
             <strong>฿${t.amount.toLocaleString("en-US")}</strong>
-            <span style="color:#c4b5fd">${t.time}</span>
-          </div>`
-        )
+            <span style="color:#d8b4fe">${t.time}</span>
+          </div>`)
         .join("");
     };
 
@@ -304,28 +332,32 @@
         .slice(0, 5)
         .map((t) => `${t.label} ${t.phone} (${t.bank}) ฿${t.amount.toLocaleString("en-US")}`)
         .join("  •  ");
-      feedEl.textContent = `${feedText}  •  GENZA888 แจ็คพอตสะสมอัปเดตเรียลไทม์`;
+      feedEl.textContent = `${feedText}  •  GENZA888 อัปเดตเรียลไทม์`;
     };
 
     render();
 
-    // ตัวเลขแจ็กพอตวิ่งถี่และลื่น
     setInterval(() => {
-      jackpot += 0.37 + Math.random() * 2.45;
+      jackpot += 1.45 + Math.random() * 6.85;
       const jpEl = document.getElementById("gz-jp");
-      if (jpEl) jpEl.textContent = formatMoney(jackpot);
+      if (jpEl) {
+        jpEl.textContent = formatMoney(jackpot);
+        jpEl.classList.add("gz-jp-pulse");
+        setTimeout(() => jpEl.classList.remove("gz-jp-pulse"), 90);
+      }
       const clockEl = document.getElementById("gz-clock");
       if (clockEl) clockEl.textContent = `${new Date().toTimeString().slice(0, 8)} น.`;
-    }, 180);
+    }, 85);
 
-    // ผู้เล่นออนไลน์และยอดรายการขยับเรื่อย ๆ
     setInterval(() => {
-      onlineCount = Math.max(1200, onlineCount + (Math.floor(Math.random() * 9) - 4));
+      onlineCount = Math.max(1200, onlineCount + (Math.floor(Math.random() * 19) - 8));
+      txCount += Math.floor(Math.random() * 3) + 1;
       const onlineEl = document.getElementById("gz-online");
+      const txCountEl = document.getElementById("gz-tx-count");
       if (onlineEl) onlineEl.textContent = `${onlineCount.toLocaleString("en-US")} คน`;
-    }, 2400);
+      if (txCountEl) txCountEl.textContent = `${txCount.toLocaleString("en-US")} รายการ`;
+    }, 1100);
 
-    // รายการฝาก-ถอนเด้งใหม่ต่อเนื่อง
     setInterval(() => {
       const isDeposit = Math.random() > 0.45;
       const amount = [100, 300, 500, 1000, 1400, 2500, 3850, 14500][Math.floor(Math.random() * 8)];
@@ -338,14 +370,9 @@
         time: new Date().toTimeString().slice(0, 8)
       };
       txList = [item, ...txList.slice(0, 5)];
-      if (isDeposit) {
-        txCount += 1;
-        const txCountEl = document.getElementById("gz-tx-count");
-        if (txCountEl) txCountEl.textContent = `${txCount.toLocaleString("en-US")} รายการ`;
-      }
       updateTxDom();
       updateFeedDom();
-    }, 4200);
+    }, 2200);
   };
 
   if (document.readyState === "loading") {

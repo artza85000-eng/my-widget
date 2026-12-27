@@ -240,6 +240,7 @@
         color: var(--gold-bright);
         font-weight: 700;
         margin-bottom: 7px;
+        font-variant-numeric: tabular-nums;
       }
       .gz-meter-bar {
         height: 10px;
@@ -249,12 +250,12 @@
       }
       .gz-meter-fill {
         height: 100%;
-        width: 78%;
+        width: 58%;
         border-radius: 999px;
         background: linear-gradient(90deg, #a855f7, #ec4899, #facc15);
         background-size: 200% 100%;
         animation: gzBarFlow 1.4s linear infinite;
-        transition: width 0.35s ease;
+        transition: width 0.28s ease;
       }
       @keyframes gzBarFlow { to { background-position: 200% 0; } }
       .gz-stage {
@@ -282,11 +283,7 @@
         50% { transform: scale(1.12); color: #ffffff; }
       }
       .gz-reel-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-      .gz-winners {
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-      }
+      .gz-winners { display: flex; flex-direction: column; gap: 7px; }
       .gz-winner-item {
         display: flex;
         justify-content: space-between;
@@ -371,6 +368,8 @@
 
   const formatMoney = (n) =>
     "฿" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
   const banks = ["TTB", "SCB", "KBANK", "KTB"];
   const phones = [
@@ -494,14 +493,24 @@
     let jackpot = 4744660.65;
     let txCount = 1702;
     let onlineCount = 1559;
-    let meterPct = 86;
+    let meterPct = randInt(42, 78);
+    let targetMeterPct = randInt(30, 98);
+    let paceMode = "FAST"; // FAST | SLOW
     let phase = "RUN"; // RUN | HOLD | BURST
     let phaseTicks = 0;
+    let maxRunTicks = randInt(45, 210); // สุ่มจังหวะแตกเร็ว-ช้า
     let txList = [...initialTx];
     let winners = [
       { phone: "089-XXX-3101", game: "ROMA X", amount: 88800 },
       { phone: "092-XXX-6663", game: "MAH JONG 2", amount: 124500 }
     ];
+
+    const pickNextCycle = () => {
+      paceMode = Math.random() < 0.45 ? "FAST" : "SLOW";
+      maxRunTicks = paceMode === "FAST" ? randInt(32, 75) : randInt(125, 240);
+      targetMeterPct = randInt(28, 99);
+      phaseTicks = 0;
+    };
 
     const render = () => {
       const nowTime = new Date().toTimeString().slice(0, 8);
@@ -632,7 +641,7 @@
 
       winners = [{ phone: winPhone, game: winGame, amount: winAmount }, ...winners.slice(0, 2)];
       jackpot = Math.max(4100000, jackpot - winAmount * 0.35);
-      meterPct = 28;
+      meterPct = randInt(18, 42);
 
       const banner = root.querySelector("#gz-burst-banner");
       const sub = root.querySelector("#gz-burst-sub");
@@ -650,13 +659,13 @@
       setTimeout(() => {
         if (banner) banner.classList.remove("show");
         phase = "RUN";
-        phaseTicks = 0;
+        pickNextCycle();
       }, 2600);
     };
 
     render();
 
-    // วงจรแจ็กพอต: วิ่งไว -> หยุดลุ้น -> แตก
+    // วงจรสุ่ม % ไป ๆ มา ๆ + จังหวะแตกช้าและเร็ว
     setInterval(() => {
       phaseTicks += 1;
       const stateEl = document.getElementById("gz-state");
@@ -665,23 +674,39 @@
       if (clockEl) clockEl.textContent = `${new Date().toTimeString().slice(0, 8)} น.`;
 
       if (phase === "RUN") {
-        jackpot += 5.8 + Math.random() * 26.5;
-        meterPct = Math.min(99, meterPct + (Math.random() > 0.65 ? 1 : 0));
+        // เปลี่ยนเป้า % เรื่อย ๆ ให้วิ่งขึ้นลงสลับกัน
+        if (phaseTicks % randInt(18, 34) === 0 || Math.abs(meterPct - targetMeterPct) <= 1) {
+          targetMeterPct = randInt(24, 99);
+        }
+
+        const step = paceMode === "FAST" ? randInt(2, 6) : randInt(1, 3);
+        if (meterPct < targetMeterPct) {
+          meterPct = Math.min(99, meterPct + (Math.random() < 0.72 ? step : 0));
+        } else if (meterPct > targetMeterPct) {
+          meterPct = Math.max(15, meterPct - (Math.random() < 0.65 ? randInt(1, 4) : 0));
+        }
+
+        jackpot += paceMode === "FAST" ? (9 + Math.random() * 34) : (2.2 + Math.random() * 11);
+
         if (stateEl) {
-          stateEl.textContent = "กำลังวิ่งไว";
+          stateEl.textContent = paceMode === "FAST" ? "⚡ เร่งสปีดลุ้นแตก" : "กำลังวิ่งลุ้น";
           stateEl.classList.remove("hold");
         }
-        if (phaseTicks > 95 && meterPct >= 93) {
+
+        const chanceToHold = meterPct >= 92 ? 0.09 : meterPct >= 80 ? 0.025 : 0.004;
+        if (phaseTicks >= maxRunTicks || (phaseTicks >= 24 && Math.random() < chanceToHold)) {
           phase = "HOLD";
           phaseTicks = 0;
         }
       } else if (phase === "HOLD") {
-        if (Math.random() > 0.72) jackpot += 0.45;
+        if (Math.random() > 0.65) jackpot += 0.55;
+        if (Math.random() < 0.35) meterPct = Math.min(99, Math.max(75, meterPct + randInt(-3, 4)));
         if (stateEl) {
           stateEl.textContent = "⏸ หยุดลุ้นแตก!";
           stateEl.classList.add("hold");
         }
-        if (phaseTicks > 34) {
+        const holdLimit = paceMode === "FAST" ? randInt(14, 24) : randInt(28, 48);
+        if (phaseTicks >= holdLimit) {
           triggerBurst();
         }
       }
@@ -692,7 +717,7 @@
       const fillEl = document.getElementById("gz-meter-fill");
       if (pctEl) pctEl.textContent = `${meterPct}%`;
       if (fillEl) fillEl.style.width = `${meterPct}%`;
-    }, 75);
+    }, 80);
 
     // ตัวคูณและตัวเลขสถิติขยับต่อเนื่อง
     setInterval(() => {

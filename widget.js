@@ -258,11 +258,7 @@
         transition: width 0.28s ease;
       }
       @keyframes gzBarFlow { to { background-position: 200% 0; } }
-      .gz-stage {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-      }
+      .gz-stage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
       .gz-reel {
         padding: 12px 10px;
         border-radius: 13px;
@@ -338,6 +334,81 @@
       .gz-in { background: rgba(168, 85, 247, 0.34); color: #f5d0fe; }
       .gz-out { background: rgba(250, 204, 21, 0.25); color: #fef08a; }
       .gz-bank { color: var(--accent); font-size: 11px; margin-left: 6px; }
+      .gz-games-box { margin-top: 14px; }
+      .gz-games-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .gz-games-title { font-size: 14px; font-weight: 900; color: var(--gold-bright); letter-spacing: 0.04em; }
+      .gz-games-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+      .gz-reroll-btn {
+        cursor: pointer;
+        border: 1px solid rgba(216, 180, 254, 0.45);
+        background: rgba(126, 34, 206, 0.45);
+        color: #faf5ff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      .gz-games-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      @media (max-width: 860px) { .gz-games-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .gz-games-grid { grid-template-columns: 1fr; } }
+      .gz-game-card {
+        position: relative;
+        padding: 12px;
+        border-radius: 13px;
+        background: linear-gradient(155deg, rgba(107, 33, 168, 0.42), rgba(20, 8, 38, 0.94));
+        border: 1px solid rgba(250, 204, 21, 0.34);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        animation: gzCardIn 0.45s ease;
+        overflow: hidden;
+      }
+      .gz-game-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+        animation: gzCardSweep 3.8s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes gzCardSweep {
+        0%, 60% { left: -120%; }
+        100% { left: 160%; }
+      }
+      @keyframes gzCardIn {
+        from { opacity: 0; transform: translateY(8px) scale(0.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .gz-game-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+      .gz-game-provider {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: rgba(250, 204, 21, 0.18);
+        color: var(--gold-bright);
+        border: 1px solid rgba(250, 204, 21, 0.38);
+      }
+      .gz-game-hot { font-size: 11px; font-weight: 900; color: #4ade80; font-variant-numeric: tabular-nums; }
+      .gz-game-name { font-size: 14px; font-weight: 900; color: #ffffff; }
+      .gz-game-bar { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+      .gz-game-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #c084fc, #facc15); }
+      .gz-game-sub { font-size: 11px; color: var(--text-muted); }
       .gz-feed {
         margin-top: 14px;
         padding: 10px 14px;
@@ -348,19 +419,18 @@
         gap: 12px;
         align-items: center;
         overflow: hidden;
-        white-space: nowrap;
         font-size: 12px;
       }
-      .gz-feed-tag { color: var(--gold); font-weight: 900; flex-shrink: 0; }
+      .gz-feed-tag { color: var(--gold); font-weight: 900; flex-shrink: 0; white-space: nowrap; }
+      .gz-feed-viewport { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
       .gz-feed-track {
         display: inline-block;
         color: #fef08a;
-        padding-left: 100%;
-        animation: gzMarquee 14s linear infinite;
+        animation: gzMarquee 18s linear infinite;
       }
       @keyframes gzMarquee {
         0% { transform: translateX(0); }
-        100% { transform: translateX(-100%); }
+        100% { transform: translateX(-50%); }
       }
     `;
     document.head.appendChild(style);
@@ -371,6 +441,21 @@
 
   const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
+  const gamePool = [
+    { provider: "PG SLOT", name: "Mahjong Ways 2", tag: "คอมโบแตกหนัก" },
+    { provider: "PG SLOT", name: "Treasure of Aztec", tag: "ตัวคูณไหลรัว" },
+    { provider: "PG SLOT", name: "Fortune Tiger", tag: "ซองแดงเข้าไว" },
+    { provider: "JILI", name: "Roma X", tag: "ฟันคอมโบแตก" },
+    { provider: "JILI", name: "Super Ace", tag: "ไพ่ทองคูณพุ่ง" },
+    { provider: "JILI", name: "Golden Empire", tag: "ฟรีสปินจ่ายหนัก" },
+    { provider: "PRAGMATIC", name: "Gates of Olympus", tag: "สายฟ้า x500" },
+    { provider: "PRAGMATIC", name: "Sweet Bonanza", tag: "ลูกอมระเบิด" },
+    { provider: "JOKER", name: "Roma Legacy", tag: "โบนัสเข้าถี่" },
+    { provider: "SLOTXO", name: "Supreme Caishen", tag: "เรทแตกช่วงนี้" },
+    { provider: "NOLIMIT", name: "Mental", tag: "ตัวคูณโหด" },
+    { provider: "HACKSAW", name: "Wanted Dead", tag: "ลุ้นแม็กซ์วิน" }
+  ];
+
   const banks = ["TTB", "SCB", "KBANK", "KTB"];
   const phones = [
     "092-XXX-6663", "094-XXX-1011", "089-XXX-3101", "094-XXX-1287",
@@ -378,19 +463,19 @@
   ];
 
   const initialTx = [
-    { type: "out", label: "ถอน", phone: "094-XXX-1011", bank: "SCB", amount: 100, time: "16:42:09" },
-    { type: "out", label: "ถอน", phone: "065-XXX-1312", bank: "KBANK", amount: 300, time: "16:42:07" },
-    { type: "in", label: "ฝาก", phone: "065-XXX-1312", bank: "KBANK", amount: 300, time: "16:42:05" },
-    { type: "out", label: "ถอน", phone: "094-XXX-1011", bank: "TTB", amount: 500, time: "16:42:03" },
-    { type: "in", label: "ฝาก", phone: "094-XXX-1287", bank: "TTB", amount: 1400, time: "16:42:01" },
-    { type: "in", label: "ฝาก", phone: "093-XXX-7779", bank: "KTB", amount: 14500, time: "16:41:58" }
+    { type: "in", label: "ฝาก", phone: "094-XXX-1011", bank: "KBANK", amount: 300, time: "16:51:44" },
+    { type: "in", label: "ฝาก", phone: "093-XXX-7779", bank: "KBANK", amount: 2500, time: "16:51:42" },
+    { type: "out", label: "ถอน", phone: "094-XXX-1287", bank: "KBANK", amount: 1000, time: "16:51:40" },
+    { type: "out", label: "ถอน", phone: "094-XXX-1011", bank: "KTB", amount: 14500, time: "16:51:37" },
+    { type: "in", label: "ฝาก", phone: "092-XXX-6663", bank: "KTB", amount: 2500, time: "16:51:35" },
+    { type: "out", label: "ถอน", phone: "092-XXX-6663", bank: "KBANK", amount: 1000, time: "16:51:32" }
   ];
 
   const placeRoot = (root) => {
     const candidates = Array.from(document.querySelectorAll("button, div, span"));
     const stopEl = candidates.find((el) => {
       const txt = (el.textContent || "").trim();
-      return txt === "หยุด" || txt === "1/3" || txt.startsWith("1/");
+      return txt === "หยุด" || txt === "1/3" || txt.startsWith("1/") || txt.startsWith("2/");
     });
     const slider = document.querySelector(
       '[class*="swiper"], [class*="carousel"], [class*="slider"], [class*="banner"]'
@@ -481,6 +566,20 @@
     requestAnimationFrame(step);
   };
 
+  const pickFeaturedGames = () => {
+    const shuffled = [...gamePool].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, 4).map((g) => ({
+      ...g,
+      hot: randInt(86, 98)
+    }));
+  };
+
+  const formatDuration = (sec) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m > 0 ? `${m}น. ${String(s).padStart(2, "0")}วิ` : `${s}วิ`;
+  };
+
   const mount = () => {
     injectStyles();
     let root = document.getElementById(MOUNT_ID);
@@ -490,20 +589,24 @@
       placeRoot(root);
     }
 
-    let jackpot = 4744660.65;
-    let txCount = 1702;
-    let onlineCount = 1559;
+    let jackpot = 4313516.07;
+    let txCount = 1858;
+    let onlineCount = 1596;
     let meterPct = randInt(42, 78);
     let targetMeterPct = randInt(30, 98);
-    let paceMode = "FAST"; // FAST | SLOW
-    let phase = "RUN"; // RUN | HOLD | BURST
+    let paceMode = "FAST";
+    let phase = "RUN";
     let phaseTicks = 0;
-    let maxRunTicks = randInt(45, 210); // สุ่มจังหวะแตกเร็ว-ช้า
+    let maxRunTicks = randInt(45, 210);
     let txList = [...initialTx];
     let winners = [
-      { phone: "089-XXX-3101", game: "ROMA X", amount: 88800 },
-      { phone: "092-XXX-6663", game: "MAH JONG 2", amount: 124500 }
+      { phone: "062-XXX-1167", game: "FORTUNE TIGER", amount: 88800 },
+      { phone: "094-XXX-1011", game: "TREASURE AZTEC", amount: 128888 }
     ];
+
+    let featuredGames = pickFeaturedGames();
+    let gameCycleSec = randInt(30, 300);
+    let gameRemainingSec = gameCycleSec;
 
     const pickNextCycle = () => {
       paceMode = Math.random() < 0.45 ? "FAST" : "SLOW";
@@ -581,18 +684,35 @@
               </div>
             </div>
           </div>
+
+          <div class="gz-box gz-games-box">
+            <div class="gz-games-head">
+              <div class="gz-games-title">🎮 ค่ายเกม & เกมแนะนำแตกบ่อย (สุ่มทุก 30 วิ – 5 นาที)</div>
+              <div class="gz-games-meta">
+                <span id="gz-game-timer">รอบนี้ ${formatDuration(gameCycleSec)} • สลับใน ${formatDuration(gameRemainingSec)}</span>
+                <button type="button" class="gz-reroll-btn" id="gz-reroll-games">สุ่มใหม่</button>
+              </div>
+            </div>
+            <div class="gz-games-grid" id="gz-games-grid"></div>
+          </div>
+
           <div class="gz-feed">
             <span class="gz-feed-tag">⚡ LIVE FEED</span>
-            <div class="gz-feed-track" id="gz-feed-text"></div>
+            <div class="gz-feed-viewport">
+              <div class="gz-feed-track" id="gz-feed-text"></div>
+            </div>
           </div>
         </div>
       `;
       updateTxDom();
       updateWinnersDom();
+      updateGamesDom();
       updateFeedDom();
 
       const btn = root.querySelector("#gz-test-burst");
       if (btn) btn.addEventListener("click", triggerBurst);
+      const rerollBtn = root.querySelector("#gz-reroll-games");
+      if (rerollBtn) rerollBtn.addEventListener("click", rollFeaturedGames);
     };
 
     const updateTxDom = () => {
@@ -622,30 +742,62 @@
         .join("");
     };
 
+    const updateGamesDom = () => {
+      const grid = root.querySelector("#gz-games-grid");
+      if (!grid) return;
+      grid.innerHTML = featuredGames
+        .map((g) => `
+          <div class="gz-game-card">
+            <div class="gz-game-top">
+              <span class="gz-game-provider">${g.provider}</span>
+              <span class="gz-game-hot">HOT ${g.hot}%</span>
+            </div>
+            <div class="gz-game-name">${g.name}</div>
+            <div class="gz-game-bar"><div class="gz-game-fill" style="width:${g.hot}%"></div></div>
+            <div class="gz-game-sub">🔥 ${g.tag}</div>
+          </div>`)
+        .join("");
+    };
+
+    const updateGameTimerText = () => {
+      const el = root.querySelector("#gz-game-timer");
+      if (!el) return;
+      el.textContent = `รอบนี้ ${formatDuration(gameCycleSec)} • สลับใน ${formatDuration(gameRemainingSec)}`;
+    };
+
+    const rollFeaturedGames = () => {
+      featuredGames = pickFeaturedGames();
+      gameCycleSec = randInt(30, 300);
+      gameRemainingSec = gameCycleSec;
+      updateGamesDom();
+      updateGameTimerText();
+    };
+
     const updateFeedDom = () => {
       const feedEl = root.querySelector("#gz-feed-text");
       if (!feedEl) return;
-      const feedText = txList
-        .slice(0, 5)
+      const gamesSummary = featuredGames.map((g) => `${g.provider} ${g.name} (${g.hot}%)`).join("  •  ");
+      const txSummary = txList
+        .slice(0, 4)
         .map((t) => `${t.label} ${t.phone} (${t.bank}) ฿${t.amount.toLocaleString("en-US")}`)
         .join("  •  ");
-      feedEl.textContent = `${feedText}  •  🏆 แตกใหญ่ ${winners[0].phone} +฿${winners[0].amount.toLocaleString("en-US")}  •  GENZA888`;
+      const line = `${txSummary}  •  🎮 แตกบ่อย: ${gamesSummary}  •  GENZA888  `;
+      feedEl.textContent = line + line;
     };
 
     const triggerBurst = () => {
       phase = "BURST";
       const winPhone = phones[Math.floor(Math.random() * phones.length)];
-      const games = ["ROMA X", "MAH JONG 2", "TREASURE AZTEC", "FORTUNE TIGER"];
-      const winGame = games[Math.floor(Math.random() * games.length)];
+      const picked = featuredGames[Math.floor(Math.random() * featuredGames.length)] || gamePool[0];
       const winAmount = [48500, 88800, 128888, 256000][Math.floor(Math.random() * 4)];
 
-      winners = [{ phone: winPhone, game: winGame, amount: winAmount }, ...winners.slice(0, 2)];
+      winners = [{ phone: winPhone, game: `${picked.provider} ${picked.name}`, amount: winAmount }, ...winners.slice(0, 2)];
       jackpot = Math.max(4100000, jackpot - winAmount * 0.35);
       meterPct = randInt(18, 42);
 
       const banner = root.querySelector("#gz-burst-banner");
       const sub = root.querySelector("#gz-burst-sub");
-      if (sub) sub.textContent = `ยูส ${winPhone} (${winGame}) รับ ฿${winAmount.toLocaleString("en-US")}.00`;
+      if (sub) sub.textContent = `ยูส ${winPhone} (${picked.name}) รับ ฿${winAmount.toLocaleString("en-US")}.00`;
       if (banner) banner.classList.add("show");
 
       root.classList.remove("gz-shake");
@@ -665,7 +817,6 @@
 
     render();
 
-    // วงจรสุ่ม % ไป ๆ มา ๆ + จังหวะแตกช้าและเร็ว
     setInterval(() => {
       phaseTicks += 1;
       const stateEl = document.getElementById("gz-state");
@@ -674,25 +825,20 @@
       if (clockEl) clockEl.textContent = `${new Date().toTimeString().slice(0, 8)} น.`;
 
       if (phase === "RUN") {
-        // เปลี่ยนเป้า % เรื่อย ๆ ให้วิ่งขึ้นลงสลับกัน
         if (phaseTicks % randInt(18, 34) === 0 || Math.abs(meterPct - targetMeterPct) <= 1) {
           targetMeterPct = randInt(24, 99);
         }
-
         const step = paceMode === "FAST" ? randInt(2, 6) : randInt(1, 3);
         if (meterPct < targetMeterPct) {
           meterPct = Math.min(99, meterPct + (Math.random() < 0.72 ? step : 0));
         } else if (meterPct > targetMeterPct) {
           meterPct = Math.max(15, meterPct - (Math.random() < 0.65 ? randInt(1, 4) : 0));
         }
-
         jackpot += paceMode === "FAST" ? (9 + Math.random() * 34) : (2.2 + Math.random() * 11);
-
         if (stateEl) {
           stateEl.textContent = paceMode === "FAST" ? "⚡ เร่งสปีดลุ้นแตก" : "กำลังวิ่งลุ้น";
           stateEl.classList.remove("hold");
         }
-
         const chanceToHold = meterPct >= 92 ? 0.09 : meterPct >= 80 ? 0.025 : 0.004;
         if (phaseTicks >= maxRunTicks || (phaseTicks >= 24 && Math.random() < chanceToHold)) {
           phase = "HOLD";
@@ -706,20 +852,16 @@
           stateEl.classList.add("hold");
         }
         const holdLimit = paceMode === "FAST" ? randInt(14, 24) : randInt(28, 48);
-        if (phaseTicks >= holdLimit) {
-          triggerBurst();
-        }
+        if (phaseTicks >= holdLimit) triggerBurst();
       }
 
       if (jpEl && phase !== "BURST") jpEl.textContent = formatMoney(jackpot);
-
       const pctEl = document.getElementById("gz-meter-pct");
       const fillEl = document.getElementById("gz-meter-fill");
       if (pctEl) pctEl.textContent = `${meterPct}%`;
       if (fillEl) fillEl.style.width = `${meterPct}%`;
     }, 80);
 
-    // ตัวคูณและตัวเลขสถิติขยับต่อเนื่อง
     setInterval(() => {
       const mults = ["x25", "x50", "x88", "x100", "x250", "MEGA"];
       const m1 = document.getElementById("gz-m1");
@@ -737,7 +879,6 @@
       if (txCountEl) txCountEl.textContent = `${txCount.toLocaleString("en-US")} รายการ`;
     }, 1200);
 
-    // รายการฝาก-ถอนเด้งใหม่
     setInterval(() => {
       const isDeposit = Math.random() > 0.45;
       const amount = [100, 300, 500, 1000, 1400, 2500, 3850, 14500][Math.floor(Math.random() * 8)];
@@ -753,6 +894,16 @@
       updateTxDom();
       updateFeedDom();
     }, 2400);
+
+    setInterval(() => {
+      gameRemainingSec -= 1;
+      if (gameRemainingSec <= 0) {
+        rollFeaturedGames();
+        updateFeedDom();
+      } else {
+        updateGameTimerText();
+      }
+    }, 1000);
   };
 
   if (document.readyState === "loading") {
